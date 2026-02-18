@@ -23,10 +23,12 @@ class Twilio extends Driver
 
     public function send($options = [])
     {
+        $options = array_merge($this->options, $options);
+
         try {
             $response = $this->client->request('POST', $this->baseUrl.'/Accounts/'.$this->account_sid.'/Messages.json', [
                 'timeout' => 100,
-                'verify' => false,
+                'verify' => $options['verify'] ?? true,
                 'auth' => [
                     $this->account_sid,
                     $this->auth_token

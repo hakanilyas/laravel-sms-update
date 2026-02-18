@@ -7,6 +7,7 @@ use Exception;
 class Iletimerkezi extends Driver
 {
     private $baseUrl = 'https://api.iletimerkezi.com/v1/';
+    private $options = [];
 
     public function __construct($options = [])
     {
@@ -14,14 +15,17 @@ class Iletimerkezi extends Driver
         $this->username = config('sms.iletimerkezi.key');
         $this->password = config('sms.iletimerkezi.hash');
         $this->client = $this->getInstance();
+        $this->options = $options;
     }
 
     public function send($options = [])
     {
+        $options = array_merge($this->options, $options);
+
         try {
             $response = $this->client->request('POST', $this->baseUrl . 'send-sms/json', [
                 'timeout' => 100,
-                'verify' => false,
+                'verify' => $options['verify'] ?? true,
                 'headers' => [
                     'Content-Type' => 'application/json',
                 ],
@@ -34,8 +38,8 @@ class Iletimerkezi extends Driver
                         "order" => [
                             "sender" => $this->sender,
                             "sendDateTime" => [],
-                            "iys" => isset($this->options['iys']) ? $this->options['iys'] : "1",
-                            "iysList" => isset($this->options['iysList']) ? $this->options['iysList'] : "BIREYSEL",
+                            "iys" => isset($options['iys']) ? $options['iys'] : "1",
+                            "iysList" => isset($options['iysList']) ? $options['iysList'] : "BIREYSEL",
                             "message" => [
                                 "text" => $this->text,
                                 "receipents" => [

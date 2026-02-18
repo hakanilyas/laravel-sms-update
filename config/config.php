@@ -16,7 +16,7 @@ return [
         'auth_token' => env('TWILIO_AUTH_TOKEN', ''),
         'phone' => env('TWILIO_PHONE', ''),
         'options' => [
-            //
+            'verify' => true,
         ]
     ],
 
@@ -45,6 +45,7 @@ return [
             'datacoding' => 0, // 0, 1 or 2
             'is_commercial' => false,
             'iys_recipient_type' => 'BIREYSEL', // TACIR
+            'verify' => true,
         ]
     ],
 
@@ -57,7 +58,7 @@ return [
         'username' => env('MUTLUCELL_USERNAME', ''),
         'password' => env('MUTLUCELL_PASSWORD', ''),
         'options' => [
-            //
+            'verify' => true,
         ]
     ],
 
@@ -72,6 +73,7 @@ return [
         'options' => [
             'iys' => '1',
             'iysList' => 'BIREYSEL',
+            'verify' => true,
         ]
     ],
 
@@ -85,7 +87,8 @@ return [
         'username' => env('VATANSMS_USERNAME', ''),
         'password' => env('VATANSMS_PASSWORD', ''),
         'options' => [
-            'tur' => 'Normal' // Normal, Turkce
+            'tur' => 'Normal', // Normal, Turkce
+            'verify' => true,
         ]
     ],
 
@@ -98,7 +101,10 @@ return [
         'api_id' => env('TOPLUSMS_API_ID', ''),
         'api_key' => env('TOPLUSMS_API_KEY', ''),
         'options' => [
-            //
+            'message_type' => 'normal', // normal, turkce
+            'message_content_type' => 'bilgi', // bilgi, ticari
+            // 'send_time' => '2026-02-18 12:00:00',
+            'verify' => true,
         ]
     ]
 ];

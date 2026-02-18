@@ -23,8 +23,9 @@ class Vatansms extends Driver
     public function send($options = [])
     {
         try {
+            $options = array_merge($this->options, $options);
             $numbers = implode(',', $this->recipients);
-            $tur = $this->options['tur'] ?? "Normal";
+            $tur = $options['tur'] ?? "Normal";
 
             $xmlString = 'data=<sms>
                 <kno>' . $this->userno . '</kno>
@@ -38,9 +39,9 @@ class Vatansms extends Driver
 
             $response = $this->client->request('POST', $this->baseUrl, [
                 'timeout' => 60,
-                'verify' => true,
+                'verify' => $options['verify'] ?? true,
                 'headers' => [
-                    'Content-Type' => 'application/json'
+                    'Content-Type' => 'text/plain; charset=UTF-8'
                 ],
                 'body' => $xmlString
             ]);

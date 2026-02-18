@@ -5,6 +5,7 @@ namespace Fowitech\Sms\Drivers;
 class Mutlucell extends Driver
 {
     private $baseUrl = 'https://smsgw.mutlucell.com/smsgw-ws/sndblkex';
+    private $options = [];
 
     public function __construct($options = [])
     {
@@ -12,10 +13,12 @@ class Mutlucell extends Driver
         $this->username = config('sms.mutlucell.username');
         $this->password = config('sms.mutlucell.password');
         $this->client = $this->getInstance();
+        $this->options = $options;
     }
 
     public function send($options = [])
     {
+        $options = array_merge($this->options, $options);
         $numbers = implode(',', $this->recipients);
         $xml = '<?xml version="1.0" encoding="UTF-8"?><smspack ka="' .
             $this->username . '" pwd="' .
@@ -25,7 +28,7 @@ class Mutlucell extends Driver
 
         $response = $this->client->request('POST', $this->baseUrl, [
             'timeout' => 100,
-            'verify' => false,
+            'verify' => $options['verify'] ?? true,
             'headers' => [
                 'Content-Type' => 'text/xml; charset=UTF8'
             ],
